@@ -1,0 +1,79 @@
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.stepper-btn {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  border: none;
+  transition: background 0.15s;
+}
+
+.stepper-btn:focus-visible {
+  outline: 2px solid #4e2fd2;
+  outline-offset: 2px;
+}
+
+.stepper-btn.minus {
+  background: #fff;
+  border: 2px solid #e6ebf0;
+  color: #ced6de;
+}
+
+.stepper-btn.plus {
+  background: #f0f4f7;
+  color: #525963;
+}
+
+.stepper-btn.minus:hover {
+  background: #f9fafb;
+}
+
+.stepper-btn.plus:hover {
+  background: #e4eaf0;
+}
+
+.stepper-qty {
+  font-size: 16px;
+  font-weight: 500;
+  min-width: 16px;
+  text-align: center;
+  color: #0b0d10;
+}
+
+.stepper.review {
+  gap: 8px;
+  width: 72px;
+  justify-content: space-between;
+}
+
+.stepper.review .stepper-qty {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+@media (min-width: 769px) and (max-width: 1199px) {
+  .stepper {
+    gap: 3px;
+  }
+
+  .stepper-btn {
+    width: 16px;
+    height: 16px;
+    border-radius: 3px;
+  }
+
+  .stepper-qty {
+    font-size: 12px;
+    min-width: 10px;
+  }
+}
+

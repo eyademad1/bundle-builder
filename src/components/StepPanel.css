@@ -1,0 +1,223 @@
+.step-panel {
+  background: #edf4ff;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.step-eyebrow {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: #484848;
+  letter-spacing: 1.6px;
+  padding: 15px 15px 0;
+}
+
+.step-panel.collapsed .step-eyebrow {
+  display: none;
+}
+
+.step-collapsed-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  height: 82px;
+  box-sizing: border-box;
+}
+
+.step-collapsed-header:focus-visible {
+  outline: 2px solid #4e2fd2;
+  outline-offset: -2px;
+}
+
+.step-collapsed-left,
+.step-header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.step-collapsed-right,
+.step-header-right {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.step-icon {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+}
+
+.step-title {
+  font-size: 22px;
+  font-weight: 600;
+  color: #0b0d10;
+  margin: 0;
+  letter-spacing: 0;
+}
+
+.step-count {
+  font-size: 14px;
+  font-weight: 500;
+  color: #4e2fd2;
+}
+
+.step-content {
+  border: 1px solid #1f1f1f;
+  margin: 0 15px 15px;
+  border-radius: 10px;
+  padding: 15px 15px 20px 20px;
+}
+
+.step-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+.carrot-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+}
+
+.carrot-btn:focus-visible {
+  outline: 2px solid #4e2fd2;
+  outline-offset: 2px;
+}
+
+.step-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.step-action {
+  display: flex;
+  justify-content: center;
+  margin-top: 15px;
+}
+
+.next-btn {
+  padding: 24px 5px;
+  border-radius: 7px;
+  border: 1px solid #4e2fd2;
+  background: transparent;
+  color: #4e2fd2;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  min-width: 242px;
+  text-align: center;
+  transition: background 0.15s, color 0.15s;
+}
+
+.next-btn:hover {
+  background: #4e2fd2;
+  color: #fff;
+}
+
+.next-btn:focus-visible {
+  outline: 2px solid #4e2fd2;
+  outline-offset: 2px;
+}
+
+/* Tablet Frame 1736: 266x39 Next button, centered */
+@media (min-width: 769px) and (max-width: 1199px) {
+  .next-btn {
+    min-width: 266px;
+    width: 266px;
+    height: 39px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+  }
+
+  /* Collapsed tablet: show step eyebrow (STEP N OF 4) above title */
+  .step-panel.collapsed .step-eyebrow {
+    display: block;
+    padding: 12px 20px 0;
+  }
+
+  /* Collapsed tablet step headers hide the "N selected" count */
+  .step-panel.collapsed .step-count {
+    display: none;
+  }
+
+  /* Collapsed step gets padding-bottom for spacing */
+  .step-collapsed-header {
+    padding: 8px 20px 16px;
+    height: auto;
+    min-height: 60px;
+  }
+}
+
+/* ─── Mobile (≤768px): collapsed steps, carrot-up, no Next CTA ─────────── */
+@media (max-width: 768px) {
+  .step-panel {
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  /* Eyebrow (STEP X OF 4) is hidden on collapsed mobile headers */
+  .step-panel.collapsed .step-eyebrow {
+    display: none;
+  }
+
+  .step-collapsed-header {
+    padding: 0 16px;
+    height: 80px;
+    min-height: 80px;
+    border-radius: 10px;
+  }
+
+  /* Per-step collapsed heights from the mobile Figma (75/85/80/80) */
+  .steps-column > .step-panel:nth-of-type(1) .step-collapsed-header {
+    height: 75px;
+  }
+  .steps-column > .step-panel:nth-of-type(2) .step-collapsed-header {
+    height: 85px;
+  }
+  .steps-column > .step-panel:nth-of-type(3) .step-collapsed-header {
+    height: 80px;
+  }
+  .steps-column > .step-panel:nth-of-type(4) .step-collapsed-header {
+    height: 80px;
+  }
+
+  /* Carrot points UP on collapsed mobile headers (design inconsistency #7) */
+  .step-panel.collapsed .step-collapsed-header svg {
+    transform: rotate(180deg);
+  }
+
+  .step-title {
+    font-size: 18px;
+  }
+
+  .step-count {
+    font-size: 14px;
+  }
+
+  /* Hide the Next CTA on mobile */
+  .step-action,
+  .next-btn {
+    display: none;
+  }
+}

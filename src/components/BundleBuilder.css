@@ -1,0 +1,119 @@
+.bundle-builder {
+  display: flex;
+  gap: 29px;
+  max-width: 1240px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 49px 24px;
+  align-items: flex-start;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.steps-column {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  width: 768px;
+  flex-shrink: 0;
+}
+
+.page-title {
+  font-size: 22px;
+  font-weight: 600;
+  color: #0b0d10;
+  margin: 0 0 13px;
+  letter-spacing: 0;
+  display: none;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+/* Card 5 spans full width, centered */
+.cards-grid > .product-card:nth-child(5) {
+  grid-column: 1 / -1;
+  width: 360px;
+  margin: 0 auto;
+}
+
+/* Desktop Frame 1735 remains the base (above 1200px). */
+
+@media (max-width: 1200px) {
+  .bundle-builder {
+    padding: 40px 24px;
+  }
+}
+
+/* ─── Tablet range: 769px – 1199px ─────────────────────────────────────── */
+/* Stack steps + review vertically; 5 vertical cards in a row for cameras */
+@media (min-width: 769px) and (max-width: 1199px) {
+  .bundle-builder {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 30px;
+    max-width: 1213px;
+    padding: 32px 24px;
+  }
+
+  .steps-column {
+    width: 100%;
+    align-items: stretch;
+  }
+
+  .cards-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 15px;
+  }
+
+  .cards-grid > .product-card:nth-child(5) {
+    grid-column: auto;
+    width: auto;
+    margin: 0;
+  }
+
+  .review-panel {
+    position: static;
+    align-self: stretch;
+    width: 100%;
+  }
+}
+
+/* ─── Mobile: ≤768px ────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .bundle-builder {
+    flex-direction: column;
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .steps-column {
+    width: 100%;
+    gap: 5px;
+  }
+
+  .review-panel {
+    position: static;
+  }
+
+  .cards-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .cards-grid > .product-card:nth-child(5) {
+    grid-column: 1 / -1;
+    width: 100%;
+    margin: 0;
+  }
+
+  /* "Let's get started!" visible only on mobile */
+  .page-title {
+    display: block;
+    font-size: 20px;
+    margin: 0 0 5px;
+  }
+}

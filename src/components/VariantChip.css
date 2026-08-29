@@ -1,0 +1,63 @@
+.variant-chip {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  border-radius: 2px;
+  padding: 1px 4px;
+  cursor: pointer;
+  background: #fff;
+  border: 0.5px solid #ccc;
+  transition: border-color 0.15s, background 0.15s;
+  font-family: inherit;
+}
+
+.variant-chip:focus-visible {
+  outline: 2px solid #4e2fd2;
+  outline-offset: 2px;
+}
+
+.variant-chip.selected {
+  background: rgba(29, 240, 187, 0.04);
+  border-color: #0aa288;
+  padding: 1px 4px;
+}
+
+.variant-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 3px;
+  object-fit: cover;
+}
+
+.variant-label {
+  font-size: 10px;
+  font-weight: 500;
+  color: #1f1f1f;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+
+@media (min-width: 769px) and (max-width: 1199px) {
+  .variant-chip {
+    height: 20px;
+    padding: 1px 3px;
+    gap: 2px;
+  }
+
+  .variant-chip.selected {
+    padding: 1px 3px;
+  }
+
+  .variant-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+  }
+
+  .variant-label {
+    font-size: 9px;
+    letter-spacing: 0;
+  }
+}
+
